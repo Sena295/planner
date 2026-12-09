@@ -1,0 +1,18 @@
+node_modules/
+dados/
+frontend/dist/
+scripts/shots/
+.teste-docker/
+*.zip
+*.log
+*.tmp
+.env
+.auth.servidor
+.env.servidor
+.env.tunel
+.vercel
+.env*
+
+# Modelos de exemplo de configuração continuam versionados
+!.env.example
+!.env.exemplo

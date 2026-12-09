@@ -1,0 +1,104 @@
+=====================================================================
+PROMPT PARA COLAR NO CLAUDE (Claude Code) NO COMPUTADOR SERVIDOR
+Copie tudo da linha "COMECE AQUI" ate "FIM" e cole no Claude.
+Abra o Claude Code dentro da pasta:
+  C:\Cloud\Backup\Main - Pessoal\Planner Agent
+=====================================================================
+
+COMECE AQUI
+
+Voce esta no computador SERVIDOR (192.168.1.13), com Docker Desktop. A pasta atual,
+"Planner Agent", e o Sena Planner: um organizador pessoal com agentes de IA, captura por
+voz (Whisper) e login. Ele deve ficar ONLINE 24 HORAS em https://planner.senaz.com.br,
+rodando no Docker deste computador. Ate agora ele rodava no computador do dia a dia do
+Sena (SENA), e esta tarefa e leva-lo para ca.
+
+Antes de qualquer coisa, leia, nesta ordem:
+1. MIGRAR-PARA-O-SERVIDOR.md (nesta pasta). E o procedimento. Siga-o.
+2. PUBLICAR-NA-INTERNET.md (nesta pasta). Explica o tunel e a seguranca.
+3. ..\infra-senaz\ATUALIZACAO-PLANNER-2026-10-28.md. Corrige o que o handoff antigo dizia
+   (o DNS agora e da Cloudflare, e planner.senaz.com.br ja existe).
+
+SUA TAREFA (nesta ordem, parando se um passo falhar):
+
+A. Confira se o computador SENA ja rodou migrar-para-o-servidor.cmd. Voce sabe que rodou se
+   existirem, nesta pasta: dados\sena-planner-data.json, dados\acesso.json e
+   dados\cloudflared\config.yml (e um arquivo .json de credencial dentro de cloudflared).
+   Apenas confira se existem. NAO abra, NAO leia e NAO mostre o conteudo desses arquivos.
+   Se faltar algum, PARE e diga ao Sena: "Rode migrar-para-o-servidor.cmd no computador
+   SENA primeiro". Nao tente recriar tunel, senha ou dados por conta propria.
+
+B. Confira se o Docker Desktop esta rodando (docker info). Se nao, abra-o e espere.
+
+C. Rode atualizar-docker.cmd desta pasta (ele constroi a imagem, sobe o Planner e, como existe
+   dados\cloudflared\config.yml, sobe tambem o tunel da Cloudflare). O primeiro build leva de
+   3 a 6 minutos. Se o .cmd pedir "pressione uma tecla", isso e normal.
+
+D. Verifique de verdade, com evidencia (nao diga "esta no ar" so porque o container esta Up):
+   1. docker ps mostra planner-web-1 e planner-tunel-1 "Up".
+   2. docker logs planner-tunel-1 --tail 20 mostra "Registered tunnel connection".
+   3. curl -s -o NUL -w "%{http_code}" https://planner.senaz.com.br/entrar  -> 200
+      curl -s -D - -o NUL https://planner.senaz.com.br/  -> 302 com location: /entrar
+   4. http://127.0.0.1:8877/api/ia/status responde com "voz":{"whisper":true,...}.
+   5. A porta 8880 NAO pode estar publicada no computador:
+      Get-NetTCPConnection -LocalPort 8880 -State Listen  -> sem resultado.
+   6. Nenhum outro computador pode estar com o tunel ligado ao mesmo tempo
+      (o SENA deve estar com planner-tunel-1 parado; se nao tiver certeza, pergunte ao Sena).
+
+E. IA (Captura, Agentes, Planejar meu dia): LEIA IA-INSTALAR-NO-SERVIDOR.md e rode
+   diagnostico-ia.cmd antes de qualquer coisa; use o resultado real. Em resumo: o Gemini ja
+   tem chave salva e funciona depois do atualizar-docker.cmd; a chave da Anthropic API esta
+   sem creditos (nao e bug, e outra cobranca, separada da assinatura); NVIDIA e OpenRouter
+   nao tem chave. NAO copie o .credentials.json do Claude do computador SENA.
+   Para ligar a ASSINATURA do Claude, mande o Sena dar dois cliques em
+   configurar-claude-assinatura.cmd (guia: USAR-CLAUDE-PELA-ASSINATURA.md). Ele faz tudo e
+   testa; o login no navegador so o Sena consegue fazer.
+   Neste servidor NAO existe o login do Claude do computador SENA. Se o motor "cli" estiver
+   "nao configurado", PECA ao Sena uma destas coisas e
+   espere a resposta (voce nao tem como obter sozinho):
+     - um token da assinatura, gerado por ele com "claude setup-token", para colocar em .env
+       como CLAUDE_CODE_OAUTH_TOKEN= (copie .env.exemplo para .env), ou
+     - que ele cole uma chave do Gemini na tela do Planner: menu ... > Motores de IA.
+   Depois rode atualizar-docker.cmd de novo e confira "ia": true.
+   Nunca imprima o token ou a chave no chat.
+
+F. Ficar ligado 24 horas (so proponha e faca o que o MIGRAR-PARA-O-SERVIDOR.md, passo 5, diz,
+   e avise o Sena do que mudou):
+     - Docker Desktop abrindo com o Windows (Settings > General) E um atalho do Docker Desktop
+       em shell:startup (so a opcao do Docker nao bastou no computador SENA);
+     - suspensao do Windows em "Nunca";
+     - login automatico do Windows: apenas EXPLIQUE como fazer (netplwiz) e deixe o Sena
+       decidir, porque reduz a seguranca fisica do servidor.
+
+G. Teste de reinicio: SO se o Sena autorizar, reinicie o servidor e confirme, uns 5 minutos
+   depois, que https://planner.senaz.com.br abre sozinho.
+
+REGRAS QUE NAO PODEM SER QUEBRADAS
+
+- NUNCA publique a porta 8880 no docker-compose.yml, nem abra portas no roteador ou no
+  firewall. So o container do tunel conversa com a 8880, pela rede interna do Docker.
+- So UM computador com o tunel ligado. Nao crie outro tunel nem outros registros DNS para
+  "planner". O DNS fica na Cloudflare (zona senaz.com.br), nao no Registro.br.
+- NAO leia, copie, mostre ou registre: dados\acesso.json, dados\sessoes.json,
+  dados\cloudflared\*, dados\ia-config.json, .env, tokens, chaves e senhas. Se precisar da
+  senha de acesso, nao tente descobrir: o Sena a tem no gerenciador de senhas dele; para
+  criar outra, ele roda definir-senha.cmd.
+- NAO use robocopy /MIR nem apague pastas. Nao mexa em "legado", "versoes", "dados\backups"
+  e nem em outras pastas de "Main - Pessoal" (Portifolio, Yuno, DDoS, Flow Money etc.).
+- NAO mude a configuracao do Caddy que ja serve a porta 9003, nem pare containers de outros
+  projetos. O Planner novo usa o mesmo nome de projeto Docker (planner / planner-web-1), entao
+  ele substitui o Planner antigo no lugar; avise o Sena antes se existir outro container
+  usando a porta 8877 ou o nome planner-web-1 com outra origem.
+- Nao desligue o login, nao crie rotas sem login e nao deixe o Planner acessivel pela
+  internet por outro caminho que nao seja o tunel.
+- Se algo nao bater com o que este prompt descreve, PARE e pergunte ao Sena. Nao improvise
+  em segredos, DNS ou seguranca.
+
+COMO RESPONDER NO FIM
+
+Escreva, em portugues e curto, uma lista de PASSOU / FALHOU / PENDENTE para os itens A a G,
+com o comando ou a evidencia de cada um (sem segredos). Termine dizendo exatamente o que o
+Sena ainda precisa fazer (por exemplo, o token de IA) e confirme se
+https://planner.senaz.com.br abriu a tela de login.
+
+FIM

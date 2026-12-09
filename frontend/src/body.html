@@ -1,0 +1,50 @@
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">SENA</div>
+      <div>
+        <div class="side-label">Espaços</div>
+        <nav class="side-nav" aria-label="Áreas">
+          <button class="side-link" data-area="hoje"><span class="nav-icon" data-icon="sun2"></span>Hoje<span class="side-badge hidden" data-hoje-badge></span></button>
+          <button class="side-link side-capture" data-area="captura"><span class="nav-icon" data-icon="mic"></span>Captura<span class="side-badge hidden" data-capture-badge></span></button>
+          <button class="side-link active" data-area="pessoal"><span class="nav-icon" data-icon="home"></span>Pessoal</button>
+          <button class="side-link" data-area="trabalho"><span class="nav-icon" data-icon="briefcase"></span>Trabalho</button>
+          <button class="side-link" data-area="notes"><span class="nav-icon" data-icon="note"></span>Notes</button>
+          <button class="side-link" data-area="bda"><span class="nav-icon" data-icon="calendar"></span>Tracking Week</button>
+          <button class="side-link" data-area="agentes"><span class="nav-icon" data-icon="bot"></span>Agentes<span class="side-badge hidden"></span></button>
+        </nav>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel"></p><h1>Bem-vindo, Sena</h1></div>
+        <div class="top-actions">
+          <div id="timerChip" class="timer-chip hidden" role="status" aria-live="off"></div>
+          <button id="captureButton" class="capture-button" title="Captura rápida (C)" aria-label="Captura rápida: falar ou colar contexto"><span data-icon="mic"></span><span>Capturar</span></button>
+          <button id="themeButton" class="icon-button" title="Alternar tema" aria-label="Ativar modo escuro"></button>
+          <button id="notificationButton" class="icon-button" title="Notificações" aria-label="Abrir notificações" aria-expanded="false"><span data-icon="bell"></span><span id="notificationCount" class="notification-count">0</span></button>
+          <button id="moreButton" class="icon-button" title="Mais opções" aria-label="Mais opções" aria-haspopup="menu"><span data-icon="more"></span></button>
+        </div>
+      </header>
+      <div id="notificationPanel" class="popover hidden" role="region" aria-label="Notificações"></div>
+      <section class="intro">
+        <div><h2 id="sectionTitle">Seu planejamento pessoal</h2><p id="sectionSubtitle">Acompanhe o que importa, do seu jeito.</p></div>
+        <button id="newTaskButton" class="primary-button" title="Nova tarefa (N)"></button>
+      </section>
+      <div id="tabsRow" class="tabs-row" role="tablist" aria-label="Abas da área"></div>
+      <div id="content"></div>
+      <p class="save-state" id="saveState"></p>
+    </main>
+  </div>
+  <nav class="mobile-bar" aria-label="Áreas no celular">
+    <button data-area="hoje"><span data-icon="sun2"></span>Hoje</button>
+    <button data-area="captura"><span data-icon="mic"></span>Captura</button>
+    <button data-area="pessoal" class="active"><span data-icon="home"></span>Pessoal</button>
+    <button data-area="trabalho"><span data-icon="briefcase"></span>Trabalho</button>
+    <button data-area="notes"><span data-icon="note"></span>Notes</button>
+    <button data-area="bda"><span data-icon="calendar"></span>Tracking</button>
+    <button data-area="agentes"><span data-icon="bot"></span>Agentes<span class="side-badge hidden"></span></button>
+  </nav>
+  <div id="menuRoot"></div>
+  <div id="dialogRoot"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <input type="file" id="importInput" accept="application/json,.json" class="hidden">

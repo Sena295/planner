@@ -1,0 +1,16 @@
+node_modules
+.git
+.claude
+.teste-docker
+dados
+legado
+scripts/shots
+frontend/dist
+*.log
+*.tar.gz
+*.zip
+.env
+.env.*
+!.env.exemplo
+.auth.servidor
+versoes

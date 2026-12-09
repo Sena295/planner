@@ -1,0 +1,81 @@
+=====================================================================
+PROMPT PARA COLAR NO CLAUDE (Claude Code) NO COMPUTADOR SERVIDOR
+Para ATUALIZAR o Planner que ja esta instalado aqui.
+Copie tudo da linha "COMECE AQUI" ate "FIM" e cole no Claude.
+Abra o Claude Code dentro da pasta:
+  C:\Cloud\Backup\Main - Pessoal\Planner Agent
+=====================================================================
+
+COMECE AQUI
+
+Voce esta no computador SERVIDOR (192.168.1.13). A pasta atual, "Planner Agent", e o Sena
+Planner, que ja roda no Docker deste computador e esta no ar em https://planner.senaz.com.br
+(tunel da Cloudflare + login). O codigo da pasta foi atualizado pelo computador SENA e o Docker
+daqui ainda esta com a versao ANTIGA. Sua tarefa e atualizar o Docker e conferir.
+
+O QUE MUDOU NESTA VERSAO (para voce saber o que testar)
+1. Login: corrigido um defeito que fazia o celular (iPhone) voltar para a tela de login mesmo com
+   a senha certa. A tela de login agora tambem avisa se o navegador bloqueou o cookie.
+2. IA: o teste dos motores nao da mais "resposta vazia" no Gemini; o botao Testar da tela
+   Motores de IA agora salva a chave colada antes de testar; erros dos motores vem em portugues;
+   motor sem credito ou com chave recusada fica de lado por 10 min.
+3. Novos arquivos: diagnostico-ia.cmd, configurar-claude-assinatura.cmd,
+   USAR-CLAUDE-PELA-ASSINATURA.md, IA-INSTALAR-NO-SERVIDOR.md.
+
+Antes de mexer, leia: IA-INSTALAR-NO-SERVIDOR.md e MIGRAR-PARA-O-SERVIDOR.md (nesta pasta).
+
+SUA TAREFA (nesta ordem, parando se um passo falhar)
+
+A. Confirme que o Docker Desktop esta rodando (docker info). Se nao, abra-o e espere.
+   Confirme que existem dados\acesso.json e dados\cloudflared\config.yml (so confira que
+   existem; NAO abra nem mostre o conteudo).
+
+B. Rode atualizar-docker.cmd desta pasta. Ele reconstroi a imagem, recria o container do Planner
+   e mantem o tunel (porque dados\cloudflared\config.yml existe). Se pedir "pressione uma tecla",
+   e normal. NAO apague nada da pasta dados.
+
+C. Verifique de verdade, com evidencia:
+   1. docker ps mostra planner-web-1 e planner-tunel-1 "Up".
+   2. docker logs planner-tunel-1 --tail 10 mostra "Registered tunnel connection".
+   3. curl -s -o NUL -w "%{http_code}" https://planner.senaz.com.br/entrar  -> 200
+      curl -s -D - -o NUL https://planner.senaz.com.br/  -> 302 com location: /entrar
+   4. docker exec planner-web-1 node -e "const a=require('fs').readFileSync('/app/backend/acesso.cjs','utf8'); console.log('correcao do login presente:', a.includes('relido'))"
+      -> deve imprimir true (confirma que o container tem o codigo novo).
+   5. A porta 8880 NAO pode estar publicada no computador:
+      Get-NetTCPConnection -LocalPort 8880 -State Listen  -> sem resultado.
+
+D. Rode diagnostico-ia.cmd e mostre o resultado (ele nao imprime chaves). Esperado: gemini e
+   openrouter FUNCIONA. A chave da Anthropic API pode aparecer como "sem creditos" ou "chave
+   recusada": isso NAO e defeito, e uma conta de API paga a parte; apenas relate.
+
+E. Diga ao Sena para testar o login pelo celular (aba normal, nao privada) em
+   https://planner.senaz.com.br. Se ainda voltar para a tela de login, peca a ele a mensagem em
+   vermelho que aparece e relate; nao invente solucao.
+
+F. ASSINATURA DO CLAUDE (se o motor "cli" aparecer "nao configurado" no passo D):
+   mande o Sena dar dois cliques em configurar-claude-assinatura.cmd (guia:
+   USAR-CLAUDE-PELA-ASSINATURA.md). O login e o token so o Sena consegue gerar (o comando
+   "claude setup-token" precisa ser rodado NUMA JANELA DE POWERSHELL de verdade, nunca dentro do
+   Claude Code com "!", senao ele fica travado). O Sena deve colar o codigo que o navegador
+   mostra na janela do PowerShell. Nao peca nem registre o token ou o codigo no chat.
+
+REGRAS QUE NAO PODEM SER QUEBRADAS
+
+- NUNCA publique a porta 8880 no docker-compose.yml, nem abra portas no roteador/firewall.
+- So UM computador com o tunel ligado. Nao crie outro tunel nem registros DNS para "planner".
+  O DNS esta na Cloudflare (zona senaz.com.br).
+- NAO leia, copie, mostre ou registre: dados\acesso.json, dados\sessoes.json, dados\cloudflared\*,
+  dados\ia-config.json, .env, tokens, chaves e senhas. NAO copie o .credentials.json do Claude
+  de um computador para outro.
+- NAO use robocopy /MIR, nao apague pastas, nao mexa em "legado", "versoes", "dados\backups" nem
+  em outros projetos de "Main - Pessoal". Nao mude o Caddy da porta 9003.
+- Nao desligue o login nem crie rotas sem login.
+- Se algo nao bater com este prompt, PARE e pergunte ao Sena. Nao improvise em segredos, DNS ou
+  seguranca.
+
+COMO RESPONDER NO FIM
+
+Em portugues e curto: lista de PASSOU / FALHOU / PENDENTE para os itens A a F, com o comando ou a
+evidencia de cada um (sem segredos). Termine dizendo exatamente o que o Sena ainda precisa fazer.
+
+FIM

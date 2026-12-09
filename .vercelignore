@@ -1,0 +1,14 @@
+# Sobe para a Vercel só o que o app precisa. NUNCA dados/, .env ou backups.
+/*
+!/api
+!/backend
+!/frontend
+!/scripts
+!/vercel-vazio
+!/package.json
+!/vercel.json
+/backend/transcrever.py
+/backend/diagnostico-ia.cjs
+/scripts/windows
+/scripts/shots*
+/frontend/dist

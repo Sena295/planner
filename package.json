@@ -1,0 +1,17 @@
+{
+  "name": "sena-planner",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Organizador pessoal e profissional do Sena: captura por voz, texto e link com IA, projetos, tarefas, agenda, finanÃ§as e notas.",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/build.cjs && node tests/test.cjs && node tests/test-acesso.cjs",
+    "shots": "node scripts/build.cjs && node scripts/shots.cjs",
+    "start": "node scripts/build.cjs && node backend/servidor.cjs",
+    "docker": "docker compose -f docker/docker-compose.yml up -d --build"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "tough-cookie": "^4.1.4"
+  }
+}

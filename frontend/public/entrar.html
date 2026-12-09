@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>Entrar · Sena Planner</title>
+  <link rel="icon" type="image/svg+xml" href="/sena-planner.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Planner">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/icons/splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;--bg:#f7f7f7;--surface:#fff;--soft:#f7f7f7;--text:#171717;--muted:#666;--line:#e8e8e8;--primary:#242424;--on-primary:#fff;--red:#c33345;--red-bg:#ffebee;--green:#1b8058}
+    @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--surface:#181818;--soft:#222;--text:#f2f2f2;--muted:#aaa;--line:#343434;--primary:#eee;--on-primary:#111;--red:#ff9aa9;--red-bg:#4d2a36;--green:#8de0ae}}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--text)}
+    main{width:100%;max-width:400px}
+    .marca{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:28px;font-size:17px;font-weight:850;letter-spacing:.12em}
+    .marca img{width:30px;height:30px}
+    .cartao{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px 28px}
+    h1{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+    .sub{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.5}
+    label{display:block;font-size:13px;font-weight:700;margin:0 0 7px}
+    .campo{position:relative;margin-bottom:16px}
+    input{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--text)}
+    input:focus-visible,button:focus-visible{outline:3px solid #80a2ff;outline-offset:2px}
+    .olho{position:absolute;right:6px;bottom:6px;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .olho:hover{background:var(--line);color:var(--text)}
+    .campo input[type=password],.campo input[name=senha]{padding-right:76px}
+    button[type=submit]{width:100%;margin-top:6px;padding:13px;border:0;border-radius:11px;background:var(--primary);color:var(--on-primary);font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+    button[type=submit][disabled]{opacity:.6;cursor:progress}
+    .erro{display:none;margin:0 0 16px;padding:11px 13px;border-radius:10px;background:var(--red-bg);color:var(--red);font-size:13px;font-weight:650;line-height:1.45}
+    .erro.ver{display:block}
+    .rodape{margin:20px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+    .rodape svg{width:13px;height:13px;vertical-align:-2px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="marca"><img src="/sena-planner.svg" alt="">SENA</div>
+    <form class="cartao" id="form" autocomplete="on" novalidate>
+      <h1>Entrar no Planner</h1>
+      <p class="sub">Seu planner é só seu. Entre com o seu e-mail e a sua senha.</p>
+      <p class="erro" id="erro" role="alert"></p>
+      <div class="campo">
+        <label for="usuario">E-mail</label>
+        <input id="usuario" name="usuario" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="60">
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required maxlength="200">
+        <button type="button" class="olho" id="olho" aria-label="Mostrar a senha" aria-pressed="false">Mostrar</button>
+      </div>
+      <button type="submit" id="entrar">Entrar</button>
+    </form>
+    <p class="rodape"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Conexão criptografada. Sessão vale 30 dias neste aparelho.</p>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const mostrarErro = texto => { $('erro').textContent = texto; $('erro').classList.toggle('ver', !!texto); };
+    $('olho').addEventListener('click', () => {
+      const ver = $('senha').type === 'password';
+      $('senha').type = ver ? 'text' : 'password';
+      $('olho').textContent = ver ? 'Ocultar' : 'Mostrar';
+      $('olho').setAttribute('aria-pressed', String(ver));
+      $('olho').setAttribute('aria-label', ver ? 'Ocultar a senha' : 'Mostrar a senha');
+    });
+    $('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const usuario = $('usuario').value.trim(), senha = $('senha').value;
+      if (!usuario || !senha) { mostrarErro('Preencha o e-mail e a senha.'); (usuario ? $('senha') : $('usuario')).focus(); return; }
+      mostrarErro('');
+      $('entrar').disabled = true; $('entrar').textContent = 'Entrando…';
+      try {
+        const r = await fetch('/api/entrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usuario, senha }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) {
+          /* confere se o navegador guardou o login antes de ir: senão (cookies bloqueados) ficaria voltando para esta tela */
+          let guardou = false;
+          for (let i = 0; i < 3 && !guardou; i++) {
+            try { guardou = (await fetch('/api/sessao', { cache: 'no-store' })).ok; } catch (e) { /* tenta de novo */ }
+            if (!guardou) await new Promise(r => setTimeout(r, 500));
+          }
+          if (guardou) { location.replace('/'); return; }
+          mostrarErro('A senha está certa, mas este navegador não guardou o login. No iPhone: Ajustes › Safari, desligue "Bloquear Todos os Cookies" e use uma aba normal (não privada). Depois tente de novo.');
+          $('entrar').disabled = false; $('entrar').textContent = 'Entrar';
+          return;
+        }
+        mostrarErro(d.erro || 'Não foi possível entrar agora.');
+        $('senha').select();
+      } catch (erro) { mostrarErro('Sem conexão com o Planner. Confira a internet e tente de novo.'); }
+      $('entrar').disabled = false; $('entrar').textContent = 'Entrar';
+    });
+    $('usuario').focus();
+  </script>
+</body>
+</html>

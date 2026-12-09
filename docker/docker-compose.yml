@@ -1,0 +1,40 @@
+# Uso (na raiz do projeto): docker compose -f docker/docker-compose.yml up -d --build
+name: planner
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    # IA: preencha UMA das opções no arquivo .env da raiz (modelo em .env.exemplo)
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      # sem token no .env, a IA usa a do Planner que roda no PC (atalho "Abrir Planner com IA")
+      IA_PONTE_URL: "${IA_PONTE_URL:-http://host.docker.internal:8878}"
+      # porta com login, só para o túnel da internet: de propósito NÃO aparece em "ports"
+      PORTA_PUBLICA: "8880"
+    volumes:
+      # dados, backups e o modelo do Whisper ficam no disco e sobrevivem a qualquer rebuild
+      - ../dados:/app/dados
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8877:8877"
+
+  # Internet (planner.senaz.com.br): túnel de saída da Cloudflare até a porta com login.
+  # Não abre nenhuma porta no roteador. Só sobe com o perfil "internet". A credencial e o
+  # config.yml ficam em dados/cloudflared (fora da imagem, da rede e do Git), só leitura:
+  #   docker compose -f docker/docker-compose.yml --profile internet up -d
+  tunel:
+    image: cloudflare/cloudflared:2025.8.1
+    command: tunnel --config /etc/cloudflared/config.yml run
+    volumes:
+      - ../dados/cloudflared:/etc/cloudflared:ro
+    restart: unless-stopped
+    depends_on:
+      - web
+    profiles:
+      - internet
